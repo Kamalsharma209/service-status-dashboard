@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Service Status Dashboard</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<main class="dashboard">
+
+  <header>
+    <div>
+      <h1>Service Status Dashboard</h1>
+      <p>IT Operations · Demo Environment</p>
+    </div>
+
+    <span class="release">Release v1</span>
+  </header>
+
+  <section class="content">
+
+    <div class="overall-status">
+      ● Some services are affected
+    </div>
+
+    <div class="status-summary">
+
+      <div class="summary operational">
+        <strong id="operational-count">1</strong>
+        Operational
+      </div>
+
+      <div class="summary degraded">
+        <strong id="degraded-count">1</strong>
+        Degraded
+      </div>
+
+      <div class="summary outage">
+        <strong id="outage-count">1</strong>
+        Outage
+      </div>
+
+    </div>
+
+    <section class="card">
+
+      <div class="section-heading">
+
+        <h2>Service status</h2>
+
+        <div>
+          <label for="status-filter">
+            Filter by status
+          </label>
+
+          <select id="status-filter">
+            <option value="All">All statuses</option>
+            <option value="Operational">Operational</option>
+            <option value="Degraded">Degraded</option>
+            <option value="Outage">Outage</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Status</th>
+              <th>Latest update</th>
+            </tr>
+          </thead>
+
+          <tbody id="service-list"></tbody>
+        </table>
+      </div>
+
+      <p id="empty-state" hidden>
+        No services match this status.
+      </p>
+
+    </section>
+
+    <section class="card">
+
+      <h2>Report an incident</h2>
+
+      <form id="incident-form" novalidate>
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="service">
+              Service
+            </label>
+
+            <select id="service">
+              <option value="">Select a service</option>
+              <option value="Employee Portal">
+                Employee Portal
+              </option>
+              <option value="Payments API">
+                Payments API
+              </option>
+              <option value="Notification Service">
+                Notification Service
+              </option>
+            </select>
+
+            <small id="service-error"
+                   class="error"></small>
+          </div>
+
+          <div class="field">
+            <label for="summary">
+              Incident summary
+            </label>
+
+            <textarea
+              id="summary"
+              rows="3"
+              placeholder="Describe what happened (10–120 characters)"
+            ></textarea>
+
+            <small id="summary-error"
+                   class="error"></small>
+          </div>
+
+        </div>
+
+        <button type="submit">
+          Submit demo report
+        </button>
+
+        <p id="form-message" role="status"></p>
+
+      </form>
+
+    </section>
+
+  </section>
+
+</main>
+
+</body>
+</html>
